@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遥感图像处理 · 期末复习资料</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75;color:#2d2d2d;background:#fff}
+a{color:#1a6bb0;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:#1F497D;padding:0 24px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+nav .brand{color:#fff;font-weight:700;font-size:14px;padding:10px 12px 10px 0;border-right:1px solid rgba(255,255,255,.3);margin-right:8px;white-space:nowrap}
+nav a{color:rgba(255,255,255,.85);font-size:13px;padding:8px 10px;border-radius:4px;white-space:nowrap;transition:background .15s}
+nav a:hover{background:rgba(255,255,255,.15);text-decoration:none;color:#fff}
+
+/* LAYOUT */
+.container{max-width:880px;margin:0 auto;padding:32px 24px 80px}
+
+/* HERO */
+.hero{text-align:center;padding:48px 0 36px;border-bottom:2px solid #1F497D;margin-bottom:40px}
+.hero h1{font-size:28px;color:#1F497D;margin-bottom:8px}
+.hero p{color:#666;font-size:14px}
+.exam-tags{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.tag{padding:4px 14px;border-radius:20px;font-size:13px;font-weight:600}
+.tag-blue{background:#dbeafe;color:#1a6bb0}
+.tag-green{background:#d1fae5;color:#065f46}
+.tag-orange{background:#fed7aa;color:#92400e}
+.tag-purple{background:#ede9fe;color:#5b21b6}
+
+/* CHAPTER */
+.chapter{margin-bottom:60px}
+.chapter-title{font-size:22px;font-weight:700;color:#1F497D;padding-bottom:10px;border-bottom:3px solid #1F497D;margin-bottom:28px;display:flex;align-items:center;gap:10px}
+.chapter-title .num{background:#1F497D;color:#fff;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+/* SECTION BLOCKS */
+.section{margin-bottom:28px}
+.section-label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:3px;margin-bottom:14px}
+.label-term{background:#dbeafe;color:#1e40af}
+.label-qa{background:#d1fae5;color:#065f46}
+.label-essay{background:#ede9fe;color:#5b21b6}
+.label-calc{background:#fed7aa;color:#92400e}
+
+/* TERM CARDS */
+.term-grid{display:grid;gap:10px}
+.term{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #1F497D;border-radius:0 6px 6px 0;padding:11px 14px}
+.term-head{font-weight:700;font-size:14px;color:#1F497D;margin-bottom:4px}
+.term-head .emoji{margin-right:6px}
+.term-body{color:#444;font-size:14px}
+.term-body em{font-style:normal;color:#1a6bb0;font-weight:600}
+
+/* Q&A */
+.qa-list{display:grid;gap:12px}
+.qa{border:1px solid #e2e8f0;border-radius:6px;overflow:hidden}
+.qa-q{background:#f1f5f9;padding:10px 14px;font-weight:700;font-size:14px;color:#1e293b;cursor:pointer}
+.qa-q::before{content:"Q  ";color:#1F497D}
+.qa-a{padding:12px 14px;font-size:14px;color:#444;border-top:1px solid #e2e8f0;line-height:1.8}
+.qa-a ul{margin-left:18px;margin-top:4px}
+.qa-a li{margin-bottom:3px}
+.qa-a .key{font-weight:700;color:#1F497D}
+
+/* ESSAY */
+.essay-list{display:grid;gap:12px}
+.essay{border:1px solid #c4b5fd;border-radius:6px;padding:14px}
+.essay-q{font-weight:700;font-size:14px;color:#5b21b6;margin-bottom:8px}
+.essay-q::before{content:"论 · ";font-size:12px}
+.essay-outline{font-size:13.5px;color:#444;line-height:1.8}
+.essay-outline ol{margin-left:20px}
+.essay-outline li{margin-bottom:2px}
+
+/* CALC */
+.calc-box{background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:16px}
+.calc-title{font-weight:700;font-size:14px;color:#92400e;margin-bottom:10px}
+.calc-title::before{content:"✏️  "}
+.calc-step{font-size:14px;color:#444;line-height:2;font-family:"Courier New",Courier,monospace;white-space:pre-wrap;background:#fff8e1;border-radius:4px;padding:10px 14px;margin-top:8px}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.tbl th{background:#1F497D;color:#fff;padding:9px 12px;text-align:left;font-weight:600}
+.tbl td{padding:8px 12px;border-bottom:1px solid #e2e8f0}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+
+/* FORMULA */
+.formula{display:inline-block;background:#f0f4ff;border:1px solid #c7d2fe;border-radius:4px;padding:6px 14px;font-family:"Courier New",Courier,monospace;font-size:13px;color:#3730a3;margin:6px 0}
+
+/* HIGHLIGHT */
+.highlight{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 14px;border-radius:0 4px 4px 0;font-size:14px;color:#444;margin:10px 0}
+.highlight strong{color:#92400e}
+
+/* SEPARATOR */
+hr.sep{border:none;border-top:1px solid #e2e8f0;margin:28px 0}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">📡 遥感图像处理</span>
+  <a href="#ch1">遥感基础</a>
+  <a href="#ch2">基本概念</a>
+  <a href="#ch3">图像增强</a>
+  <a href="#ch4">波段变换</a>
+  <a href="#ch5">形态学处理</a>
+  <a href="#ch6">图像分割</a>
+  <a href="#ch7">图像分类</a>
+  <a href="#ch8">精度评估</a>
+  <a href="#ch9">单类分类</a>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+  <h1>遥感图像处理 · 期末复习资料</h1>
+  <p>中山大学 · 贺智教授 · 2026年春季学期 · 涵盖 L1a–L7c 全部讲次</p>
+  <div class="exam-tags">
+    <span class="tag tag-blue">名词解释</span>
+    <span class="tag tag-green">简答题</span>
+    <span class="tag tag-purple">论述题</span>
+    <span class="tag tag-orange">计算题</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH1  遥感基础 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch1">
+  <div class="chapter-title"><span class="num">1</span>遥感基础（L1a / L1b）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">📡</span>遥感（广义 / 狭义）</div>
+        <div class="term-body">
+          <em>广义</em>：不接触目标即可获取其信息的一切手段。<br>
+          <em>狭义</em>：利用紫外、可见、红外、微波等电磁波谱，通过机载或星载传感器，对地球进行<em>非接触式</em>记录，并通过视觉或数字图像处理分析获取信息的技术。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🛰️</span>传感器平台（Sensor Platform）</div>
+        <div class="term-body">
+          搭载传感器的飞行器。按高度分：<em>地面实测</em>（光谱仪）→ <em>航空</em>（飞机、气球、风筝、无人机）→ <em>航天</em>（火箭、卫星、载人飞船）。高度越高，重访周期越长，覆盖范围越大。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌿</span>地物光谱特征（Spectral Signature）</div>
+        <div class="term-body">
+          不同地物在不同波长对电磁辐射具有不同的反射/吸收特性，形成独特的"光谱指纹"。例如植被在红波段吸收、近红外强反射；水体在所有近红外波段强吸收。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📐</span>辐射定标（Radiometric Calibration）</div>
+        <div class="term-body">
+          将传感器原始DN值转换为具有物理意义的量（如反射率、辐亮度），使不同日期、不同传感器获取的数据可以相互比较。包括几何定标（x,y,z）和辐射定标。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔬</span>野外实测（In situ Measurement）</div>
+        <div class="term-body">
+          使用地面光谱仪等仪器直接在野外测量地物光谱，作为遥感数据的"地面真值"。优点：精确；缺点：劳力密集、样本量有限、存在破坏性和安全风险。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">与传统地面调查相比，遥感的主要优势有哪些？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">大范围覆盖</span>：卫星单景可覆盖数百至数千平方千米</li>
+            <li><span class="key">重复观测</span>：具有固定重访周期，可监测动态变化（如城市扩张、植被季相）</li>
+            <li><span class="key">多波段信息</span>：可获取人眼不可见的红外、微波等波段，揭示地物理化性质</li>
+            <li><span class="key">历史存档</span>：Landsat等系列数据积累50余年，支持长时序分析</li>
+            <li><span class="key">非接触性</span>：可进入危险或不可达区域（火山、战区、极地）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">简述遥感信息获取与分析的基本流程。</div>
+        <div class="qa-a">
+          <ul>
+            <li>① <span class="key">能量源</span>：太阳辐射或主动传感器自身发射能量</li>
+            <li>② <span class="key">大气传输</span>：能量穿越大气层时产生散射、吸收（需大气校正）</li>
+            <li>③ <span class="key">地面反射</span>：地物按自身光谱特性反射/辐射能量给传感器</li>
+            <li>④ <span class="key">传感器接收</span>：将能量转换为数字图像（DN值）</li>
+            <li>⑤ <span class="key">图像处理</span>：预处理→增强→特征提取</li>
+            <li>⑥ <span class="key">信息提取</span>：分类、目标识别、变化检测</li>
+            <li>⑦ <span class="key">结果输出</span>：专题图、统计报表、GIS集成</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">中国遥感卫星发展有哪些重要节点？</div>
+        <div class="qa-a">
+          1970年第一颗人造卫星"东方红一号"；2000年代起"高分"系列（GF-1/2/3/4/5/6/7）、"资源"系列、"海洋"系列密集发射；到2023年中国在轨卫星数量已超过全球1/3，LiDAR、高光谱、SAR等多类型传感器均已实现国产化。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-essay">论述题</div>
+    <div class="essay-list">
+      <div class="essay">
+        <div class="essay-q">论述遥感技术在气候变化、城市扩张、生态系统服务监测中的应用及局限性。</div>
+        <div class="essay-outline">
+          <ol>
+            <li>气候变化：监测地表温度（热红外）、反射率（albedo）变化，追踪温室气体浓度（高光谱）</li>
+            <li>城市扩张：多时相分类对比（如深圳1996→2004），结合Markov链、CA模型预测</li>
+            <li>生态系统服务：植被覆盖（NDVI）、生物量估算、水体提取、生物多样性保护区监测</li>
+            <li>局限性：云层覆盖、时空分辨率权衡、混合像元、需要野外实测验证精度</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH2  基本概念 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch2">
+  <div class="chapter-title"><span class="num">2</span>基本概念（L1c）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">🟦</span>像素（Pixel）</div>
+        <div class="term-body">图像的基本单元，全称 Picture Element。每个像素对应地面一个面积单元，存储该位置传感器感应到的电磁能量值（DN值）。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔢</span>DN值（Digital Number）</div>
+        <div class="term-body">传感器记录的电磁能量数字化值。8位图像范围0–255，16位范围0–65535。DN值越大代表反射能量越强（越亮）。DN值是<em>无量纲</em>的，需经辐射定标转换为反射率。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌈</span>波段（Band）</div>
+        <div class="term-body">传感器接收的特定波长范围的图像层。多光谱图像有多个波段（如Landsat有蓝、绿、红、近红外等），真彩色合成使用红、绿、蓝三个波段。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">💾</span>BSQ（Band Sequential）按波段存储</div>
+        <div class="term-body">将每个波段的所有像素依次存储，每个波段为独立数据块。适合按波段访问。格式：Band1全部 → Band2全部 → …</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">💾</span>BIP（Band Interleaved by Pixel）按像素存储</div>
+        <div class="term-body">每个像素的所有波段值交叉存储。格式：像素1的B1,B2,B3 → 像素2的B1,B2,B3 → … 适合提取单个像素的光谱。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">💾</span>BIL（Band Interleaved by Line）按行存储</div>
+        <div class="term-body">每行数据按波段交叉存储。格式：第1行B1 → 第1行B2 → 第1行B3 → 第2行B1 → … 兼顾行访问和波段访问。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📏</span>空间分辨率（Spatial Resolution）</div>
+        <div class="term-body">传感器能区分的最小地物尺寸，即像素对应的地面面积。数值越小分辨率越高。例：MODIS 250m–1000m；Landsat TM 30m；IKONOS 0.8m。<br><span style="color:#666">公式：分辨率 = 幅宽 / 像素数，如500m幅宽1667像素 → 0.3m</span></div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌈</span>光谱分辨率（Spectral Resolution）</div>
+        <div class="term-body">传感器能区分的最小波长差（dλ）。光谱分辨率越高，波段越窄越多，对地物识别能力越强。高光谱传感器有数百个窄波段（如Hyperion 242个波段）。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🕐</span>时间分辨率（Temporal Resolution）</div>
+        <div class="term-body">相邻两次对同一地区成像的时间间隔（重访周期）。例：NOAA 每日2次；Landsat 16天；IKONOS/QuickBird &lt;3天。时间分辨率和空间分辨率往往相互制约。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">💡</span>辐射分辨率（Radiometric Resolution）</div>
+        <div class="term-body">传感器对光谱信号强弱的敏感程度，即能区分的最小辐射差异。由<em>位深（bit depth）</em>决定：8位→256级，10位→1024级，位数越多灰度级越多，细节越丰富。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">四种分辨率各自定义是什么？提高一种分辨率会对其他分辨率产生什么影响？</div>
+        <div class="qa-a">
+          四种分辨率：空间（像素大小）、光谱（波段数/宽度）、时间（重访周期）、辐射（灰度级数）。<br>
+          存在权衡（trade-off）：<br>
+          <ul>
+            <li>空间分辨率↑ → 幅宽↓ → 重访周期↑（时间分辨率↓）</li>
+            <li>光谱分辨率↑ → 每波段能量↓ → 信噪比↓（辐射分辨率受影响）</li>
+            <li>全色波段宽 → 空间分辨率高；多光谱波段窄 → 光谱分辨率高但空间分辨率低</li>
+          </ul>
+          因此传感器设计需在四种分辨率之间综合权衡。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">BSQ、BIP、BIL三种存储格式有何区别？各自适用于何种访问模式？</div>
+        <div class="qa-a">
+          <table class="tbl">
+            <tr><th>格式</th><th>排列方式</th><th>最优访问模式</th></tr>
+            <tr><td>BSQ</td><td>整波段连续存储</td><td>按波段读取（如对某一波段做全图运算）</td></tr>
+            <tr><td>BIP</td><td>每像素各波段交叉</td><td>按像素读取光谱（如光谱分类）</td></tr>
+            <tr><td>BIL</td><td>每行各波段交叉</td><td>兼顾行和波段访问</td></tr>
+          </table>
+          实际应用中，遥感软件（ENVI等）均支持三种格式，通过头文件（header）标注格式信息。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">原始格式（Raw）与压缩格式（Compact）各有什么优缺点？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">原始格式</span>：易于随机访问、支持空间模型计算；缺点：占用存储空间大</li>
+            <li><span class="key">压缩格式</span>（如四叉树Quadtree）：节省存储空间、支持多尺度分析；缺点：压缩/解压耗时、不适合连续栅格数据的空间建模</li>
+          </ul>
+          <strong>结论</strong>：空间建模使用原始格式；存储归档可选压缩格式。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-calc">计算题</div>
+    <div class="calc-box">
+      <div class="calc-title">图像大小计算</div>
+      <div class="calc-step">题：一幅210行×200列、4波段、8位图像，占多少字节？
+
+解：
+  图像大小 = 行数 × 列数 × 波段数 × 每像素字节数
+           = 210 × 200 × 4 × 1（8bit = 1Byte）
+           = 168,000 字节 ≈ 164 KB
+
+注：若为16位（2字节）则 × 2 = 336,000 字节</div>
+      <div class="calc-title" style="margin-top:16px">十进制 ↔ 二进制转换</div>
+      <div class="calc-step">十进制 → 二进制（短除法）：
+  18₁₀ = 1×2⁴ + 0×2³ + 0×2² + 1×2¹ + 0×2⁰ = 10010₂
+
+二进制 → 十进制：
+  10010₂ = 16+0+0+2+0 = 18₁₀
+
+8位能表示的最大值：2⁸ - 1 = 255（即0~255共256个灰度级）</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH3  图像增强 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch3">
+  <div class="chapter-title"><span class="num">3</span>遥感图像增强（L3）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">⚫</span>负片变换（Negative / Image Inversion）</div>
+        <div class="term-body">点操作：输出 = 255 − 输入。将图像明暗反转，亮区变暗、暗区变亮，常用于医学图像分析或增强暗色细节。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📈</span>对数变换（Log Transform）</div>
+        <div class="term-body">输出 = c·log(1 + 输入)。压缩高亮度范围、扩展低亮度范围，有利于增强低灰度细节，常用于傅里叶频谱显示。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🎮</span>Gamma变换（幂次变换）</div>
+        <div class="term-body">输出 = c·(输入)^γ。γ&lt;1时扩展暗部；γ&gt;1时扩展亮部。用于校正相机/显示器的非线性响应（Gamma校正）。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔆</span>对比度拉伸（Contrast Stretch）</div>
+        <div class="term-body">线性点操作：将输入范围[a,b]线性映射到输出范围[0,255]。公式：输出 = (输入−a)/(b−a)×255。增大图像动态范围，提升视觉对比度。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📊</span>直方图均衡化（Histogram Equalization）</div>
+        <div class="term-body">将图像直方图转换为近似均匀分布，自动增强对比度。累积分布函数（CDF）作为映射函数。优点：自动；缺点：可能过度增强噪声。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔄</span>直方图匹配（Histogram Matching）</div>
+        <div class="term-body">将源图像的直方图调整为目标图像的直方图形状，使两幅图像视觉外观一致，常用于多时相图像镶嵌前的色彩均衡。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔲</span>均值滤波（Mean Filter）</div>
+        <div class="term-body">邻域平均：用窗口内所有像素的平均值替换中心像素。去除随机噪声（低通），但会使图像模糊（边缘变软）。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔲</span>中值滤波（Median Filter）</div>
+        <div class="term-body">用窗口内像素的中值替换中心像素。对<em>椒盐噪声</em>（Salt-and-Pepper）效果极好，比均值滤波更好地保留边缘。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔲</span>高斯滤波（Gaussian Filter）</div>
+        <div class="term-body">权重按高斯函数分布，中心权重最大、边缘权重小。比均值滤波更自然的低通滤波，图像平滑同时减少"振铃"效应。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔍</span>Laplacian算子（拉普拉斯）</div>
+        <div class="term-body">二阶导数，各向同性的边缘增强算子。核为 [0,1,0; 1,−4,1; 0,1,0]。通过原图加上Laplacian结果实现锐化。对噪声敏感。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌊</span>傅里叶变换（FFT）</div>
+        <div class="term-body">将图像从空域变换到频域。低频对应整体亮度/平滑区域，高频对应边缘/细节/噪声。在频域进行低通/高通/带通滤波后再逆变换回空域。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">均值滤波与中值滤波的主要区别是什么？各适合处理什么类型的噪声？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">均值滤波</span>：线性运算，取邻域平均值。适合高斯噪声（随机细小噪声），但会模糊边缘。</li>
+            <li><span class="key">中值滤波</span>：非线性运算，取邻域中值。适合椒盐噪声（极端孤立的黑/白点），能有效保留边缘结构。</li>
+          </ul>
+          关键区别：中值滤波对孤立极端值不敏感，因为中值不受少数异常值影响；均值滤波会被极端值拉偏。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">直方图均衡化的基本原理是什么？有何优缺点？</div>
+        <div class="qa-a">
+          <strong>原理</strong>：利用图像的累积分布函数（CDF）作为灰度映射函数，将原来集中的直方图拉伸为均匀分布，从而扩展对比度。<br>
+          <strong>优点</strong>：自动化，无需手动设置参数；对低对比度图像效果显著。<br>
+          <strong>缺点</strong>：可能过度增强背景噪声；图像整体色调可能失真；对已有良好对比度的图像效果有限。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">什么是频域滤波？低通和高通滤波各有什么效果？</div>
+        <div class="qa-a">
+          通过FFT将图像转换到频域，乘以滤波器函数后再逆FFT回空域。<br>
+          <ul>
+            <li><span class="key">低通滤波</span>：保留低频（平滑区域），去除高频（边缘、噪声）→ 图像平滑模糊</li>
+            <li><span class="key">高通滤波</span>：保留高频，去除低频 → 图像锐化，突出边缘</li>
+            <li><span class="key">带通/带阻滤波</span>：去除特定频率的周期性条纹噪声（如扫描线）</li>
+          </ul>
+          频域滤波与空域卷积等价（卷积定理），但对大核在频域实现更高效。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-essay">论述题</div>
+    <div class="essay-list">
+      <div class="essay">
+        <div class="essay-q">比较空域滤波和频域滤波在遥感图像处理中的应用，各有什么优势和局限？</div>
+        <div class="essay-outline">
+          <ol>
+            <li><strong>空域滤波</strong>：直接操作像素，实现直观（均值/中值/Laplacian）；计算简单，适合小核；但大核卷积效率低</li>
+            <li><strong>频域滤波</strong>：对特定频率噪声（条带、周期性干扰）处理能力强；大图像高效；但实现较复杂，需理解频谱含义</li>
+            <li><strong>联系</strong>：卷积定理（空域卷积 = 频域乘法），本质等价</li>
+            <li><strong>遥感应用</strong>：去除条带噪声用频域；去除椒盐噪声用中值（空域）；边缘增强用Laplacian（空域）</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH4  波段变换 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch4">
+  <div class="chapter-title"><span class="num">4</span>波段变换与PCA（L5）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌿</span>NDVI（归一化植被指数）</div>
+        <div class="term-body">
+          <div class="formula">NDVI = (NIR − Red) / (NIR + Red)</div>
+          值域[−1, 1]。植被NDVI通常为0.2–0.9，裸土接近0，水体为负值。归一化消除了部分光照影响，比简单比值（RVI）更稳定。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌿</span>RVI（比值植被指数）</div>
+        <div class="term-body">
+          <div class="formula">RVI = NIR / Red</div>
+          最简单的植被指数。植被RVI远大于1；裸土约为1。对大气影响和阴影较敏感，已逐渐被NDVI替代。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌿</span>SAVI（土壤调整植被指数）</div>
+        <div class="term-body">
+          <div class="formula">SAVI = (NIR − Red) / (NIR + Red + L) × (1 + L)</div>
+          L为土壤调节系数（通常0.5）。在稀疏植被条件下减少土壤背景的干扰，比NDVI更适合干旱/半干旱地区。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📐</span>主成分分析（PCA）</div>
+        <div class="term-body">
+          将多个相关波段变换为互不相关的主成分（PC），各PC按贡献率（方差占比）从大到小排序。PC1包含最多信息，后续PC方差依次递减。用于<em>降维</em>、<em>去相关</em>、<em>数据压缩</em>。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📐</span>贡献率（Contribution Rate）</div>
+        <div class="term-body">
+          <div class="formula">PC_i贡献率 = λ_i / Σλ × 100%</div>
+          λ_i 为第i个特征值，表示该主成分解释的总方差比例。前几个主成分的累积贡献率通常超过95%。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🎩</span>缨帽变换（Tasseled Cap Transform）</div>
+        <div class="term-body">
+          针对Landsat数据的特定线性变换，将多波段数据变换为三个物理意义明确的分量：<em>亮度（Brightness）</em>反映土壤/城市；<em>绿度（Greenness）</em>反映植被；<em>湿度（Wetness）</em>反映土壤/植被含水量。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🎨</span>RGB-IHS变换</div>
+        <div class="term-body">
+          将RGB彩色空间转换为IHS（强度Intensity、色调Hue、饱和度Saturation）空间。用于图像融合：将多光谱IHS中的I分量替换为全色波段，逆变换后得到高空间分辨率的彩色图像（图像融合）。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📊</span>协方差矩阵（Covariance Matrix）</div>
+        <div class="term-body">
+          描述多波段图像各波段间相关性的矩阵，PCA的核心输入。对角线元素为各波段方差，非对角元素为波段间协方差。对该矩阵进行特征值分解即得到PCA变换矩阵。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">为什么要进行PCA主成分变换？它解决了什么问题？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">数据冗余</span>：遥感图像相邻波段高度相关（如红外各波段），包含大量冗余信息</li>
+            <li><span class="key">维数灾难</span>（Curse of Dimensionality）：高维数据使分类器训练困难，需要指数级增大的样本量</li>
+            <li><span class="key">PCA作用</span>：将相关的N个波段转换为不相关的N个主成分，前几个PC集中了绝大多数信息，可仅保留前几个PC实现降维，同时去除噪声（集中在后几个PC）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">简述PCA的实现步骤。</div>
+        <div class="qa-a">
+          <ol>
+            <li>输入数据 S = {x₁, ..., xₖ}，对各波段做<span class="key">标准化</span>（均值为0，方差为1）</li>
+            <li>计算标准化数据的<span class="key">协方差矩阵</span> V</li>
+            <li>对 V 进行特征值分解，得到 k 个<span class="key">特征值</span>和对应<span class="key">特征向量</span></li>
+            <li>按特征值从大到小排序，排序后的特征向量构成<span class="key">变换矩阵</span></li>
+            <li>将原始数据投影到变换矩阵，得到各<span class="key">主成分</span></li>
+            <li>计算各PC的<span class="key">贡献率</span>，选取累积贡献率≥95%的前n个PC</li>
+          </ol>
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">NDVI、RVI、DVI、SAVI各有什么优缺点？</div>
+        <div class="qa-a">
+          <table class="tbl">
+            <tr><th>指数</th><th>公式</th><th>优点</th><th>局限</th></tr>
+            <tr><td>RVI</td><td>NIR/Red</td><td>简单</td><td>对大气和阴影敏感</td></tr>
+            <tr><td>DVI</td><td>NIR−Red</td><td>对土壤敏感性低</td><td>受大气影响</td></tr>
+            <tr><td>NDVI</td><td>(NIR−R)/(NIR+R)</td><td>归一化消除光照差异</td><td>高密度植被时饱和</td></tr>
+            <tr><td>SAVI</td><td>NDVI×(1+L)/(1+L)</td><td>减少稀疏植被下土壤干扰</td><td>L需估算</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-calc">计算题</div>
+    <div class="calc-box">
+      <div class="calc-title">PCA贡献率计算（考试必会）</div>
+      <div class="calc-step">已知7个主成分的特征值（方差）：
+  PC1: 452.85  PC2: 185.84  PC3: 32.51
+  PC4: 7.99    PC5: 7.83    PC6: 4.63   PC7: 1.12
+  总计 Σλ = 692.77
+
+各PC贡献率：
+  PC1: 452.85 / 692.77 × 100% = 65.4%
+  PC2: 185.84 / 692.77 × 100% = 26.8%
+  PC1+PC2累积：65.4% + 26.8% = 92.2%
+  PC3: 32.51 / 692.77 × 100% = 4.7%
+  PC1~PC3累积：92.2% + 4.7% = 96.9% ✓（常取前3个PC即可）
+  PC4: 7.99 / 692.77 × 100% = 1.2%
+  PC5: 1.1%  PC6: 0.7%  PC7: 0.2%</div>
+    </div>
+    <div class="calc-box" style="margin-top:12px">
+      <div class="calc-title">NDVI计算</div>
+      <div class="calc-step">已知某像素：NIR波段DN=180，Red波段DN=60
+  NDVI = (180 − 60) / (180 + 60)
+       = 120 / 240
+       = 0.5 （中等植被覆盖）
+
+判断：NDVI > 0.3 → 有植被覆盖；> 0.6 → 高密度植被</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-essay">论述题</div>
+    <div class="essay-list">
+      <div class="essay">
+        <div class="essay-q">详细论述PCA在遥感图像处理中的应用，包括其数学原理、实现步骤和典型应用场景。</div>
+        <div class="essay-outline">
+          <ol>
+            <li><strong>背景</strong>：高维遥感数据冗余大（相邻波段高相关），需降维</li>
+            <li><strong>数学原理</strong>：最大化投影方差，等价于协方差矩阵的特征值分解；各PC方向正交（不相关）</li>
+            <li><strong>步骤</strong>：标准化→协方差矩阵→特征分解→按贡献率排序→投影</li>
+            <li><strong>应用1：降维分类</strong>：前3个PC代替原始7波段，减少运算量和维数灾难</li>
+            <li><strong>应用2：图像融合</strong>：用全色波段替换PC1，逆变换提高空间分辨率</li>
+            <li><strong>应用3：噪声去除</strong>：信号集中在前几PC，噪声在后几PC中，丢弃后几PC可降噪</li>
+            <li><strong>局限</strong>：PCA方向是统计意义上的，不一定有物理意义（区别于缨帽变换）</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH5  形态学图像处理 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch5">
+  <div class="chapter-title"><span class="num">5</span>形态学图像处理（L5-Morphological）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔬</span>数学形态学（Mathematical Morphology）</div>
+        <div class="term-body">基于集合论，以图像形状（Shape）为处理对象的数字图像处理方法。用于简化图像数据、保留本质形状特征、消除噪声。语言是集合论：并、交、补、差。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🧱</span>结构元素（Structuring Element, SE）</div>
+        <div class="term-body">形态学操作的"探针"，是一个小的二值矩阵（如3×3十字形、圆形、正方形）。SE的形状和大小决定了形态学操作的效果。SE需指定原点（通常是中心）。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">⬛→⬛⬛</span>膨胀（Dilation）</div>
+        <div class="term-body">
+          将前景像素边界向外<em>扩张</em>。规则：SE以当前像素为中心，只要SE与目标像素集有交集，该像素即归入结果集。<br>
+          <strong>效果</strong>：增大对象、填补小空洞、连接相近对象。<br>
+          <strong>性质</strong>：可交换、可结合、单调递增。<div class="formula">D = O ⊕ S</div>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">⬛⬛→⬛</span>腐蚀（Erosion）</div>
+        <div class="term-body">
+          将前景像素边界向内<em>收缩</em>。规则：SE以当前像素为中心，SE必须完全包含在目标像素集内，该像素才归入结果集。<br>
+          <strong>效果</strong>：缩小对象、去除细小突起/噪点、分离相接触对象。<br>
+          <strong>性质</strong>：不可交换、单调递减。<div class="formula">E = O ⊖ S</div>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">⭕</span>开运算（Opening）</div>
+        <div class="term-body">
+          先腐蚀后膨胀：<div class="formula">A ∘ B = (A ⊖ B) ⊕ B</div>
+          <strong>效果</strong>：消除细小突起和小噪点（椒噪声Pepper noise），平滑对象边界，<em>不显著改变对象面积</em>。重复开运算等于做一次。<br>
+          <strong>比喻</strong>：SE在对象内部"滚动"，无法到达的区域被去除。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">⬜</span>闭运算（Closing）</div>
+        <div class="term-body">
+          先膨胀后腐蚀：<div class="formula">A • B = (A ⊕ B) ⊖ B</div>
+          <strong>效果</strong>：填充对象内部小孔洞（盐噪声Salt noise），连接邻近对象，<em>不显著改变对象面积</em>。重复闭运算等于做一次。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔲</span>形态学梯度（Morphological Gradient）</div>
+        <div class="term-body">
+          <div class="formula">梯度 = 膨胀结果 − 腐蚀结果</div>
+          突出对象边缘，类似边缘检测效果，比Sobel等算子更稳健。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔲</span>形态学重构（Morphological Reconstruction）</div>
+        <div class="term-body">基于标记图像（Marker）在掩模图像（Mask）约束下迭代膨胀。可精确还原受扰动对象的形状，常用于"重构开运算"去除小亮点同时保持目标形状完整。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">开运算和闭运算有什么区别？各适用于什么场景？</div>
+        <div class="qa-a">
+          <table class="tbl">
+            <tr><th></th><th>开运算（先腐蚀后膨胀）</th><th>闭运算（先膨胀后腐蚀）</th></tr>
+            <tr><td>去除</td><td>前景小突起/噪点（椒噪声）</td><td>前景内部小孔洞（盐噪声）</td></tr>
+            <tr><td>连接</td><td>可分离相近对象</td><td>可连接相近对象</td></tr>
+            <tr><td>面积变化</td><td>对象面积减小或不变</td><td>对象面积增大或不变</td></tr>
+            <tr><td>典型场景</td><td>去除细线、尖峰；分离圆和线</td><td>填充边界缺口；连接断裂轮廓</td></tr>
+          </table>
+          先做开运算去外部噪声，再做闭运算去内部孔洞，组合使用可综合去噪。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">如何用形态学方法提取二值图像的边界？</div>
+        <div class="qa-a">
+          <strong>方法</strong>：边界 = 原图 − 腐蚀结果<br>
+          <div class="formula">β(A) = A − (A ⊖ B)</div>
+          <strong>原理</strong>：腐蚀使对象缩小一个像素宽度，原图减去腐蚀结果即保留边缘像素。SE越大，提取的边界越厚。<br>
+          <strong>应用</strong>：提取目标轮廓、边缘分析。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">连通分量提取的形态学算法原理是什么？</div>
+        <div class="qa-a">
+          <strong>思路</strong>：从连通分量中的一个已知点（种子）出发，迭代膨胀，同时用原始二值图像作为掩模约束（阻止膨胀超出对象范围），直到结果不再变化。<br>
+          <div class="formula">Xₖ = (Xₖ₋₁ ⊕ B) ∩ A，直到 Xₖ = Xₖ₋₁</div>
+          需区分<em>4-连通</em>（上下左右）和<em>8-连通</em>（含对角）两种邻域定义。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-essay">论述题</div>
+    <div class="essay-list">
+      <div class="essay">
+        <div class="essay-q">论述膨胀、腐蚀、开运算、闭运算在遥感/图像处理中的综合应用，并给出具体实例。</div>
+        <div class="essay-outline">
+          <ol>
+            <li><strong>基础操作</strong>：膨胀扩展前景（填孔/连接），腐蚀缩小前景（去噪/分离）</li>
+            <li><strong>组合操作</strong>：开运算=去小噪点（椒），闭运算=填小孔（盐），"开-闭"组合综合去噪</li>
+            <li><strong>应用1：机载LiDAR点云滤波</strong>：腐蚀求局部最低高程（地面点），膨胀恢复地表，迭代去除建筑/植被非地面点</li>
+            <li><strong>应用2：不透水表面提取</strong>：闭运算填充建筑内庭院空洞，开运算去除孤立椒噪声</li>
+            <li><strong>应用3：遥感图像分割后处理</strong>：形态学梯度增强目标边界，连通分量提取分离独立目标</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH6  图像分割 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch6">
+  <div class="chapter-title"><span class="num">6</span>图像分割（L6）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">✂️</span>图像分割（Image Segmentation）</div>
+        <div class="term-body">将图像划分为若干个<em>非重叠</em>子区域的过程，要求每个区域内部均匀（同质），任意两个相邻区域合并后不均匀。是图像理解的关键前置步骤，也是模式识别的第一阶段。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📊</span>阈值分割（Thresholding）</div>
+        <div class="term-body">用一个或多个灰度阈值T将图像分割为前景/背景。单阈值适合双峰直方图；多阈值适合多峰；自适应阈值针对非均匀光照分块处理。阈值选取是关键难点。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔍</span>边缘检测（Edge Detection）</div>
+        <div class="term-body">识别图像中亮度发生急剧变化的位置（对应物体边界）。利用一阶导数（梯度：Sobel/Roberts/Prewitt）定位边缘位置，利用二阶导数（Laplacian）确定边缘方向。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">⬛</span>Sobel算子</div>
+        <div class="term-body">
+          一阶导数边缘检测算子，对水平和垂直方向各有一个3×3卷积核，中心行/列权重为2（加权差分）：<br>
+          Gx（水平）: [-1,-2,-1; 0,0,0; 1,2,1] &nbsp; Gy（垂直）: [-1,0,1; -2,0,2; -1,0,1]<br>
+          梯度幅值 = √(Gx²+Gy²)，比Prewitt对噪声更鲁棒（中心权重更大）。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📐</span>Hough变换（Hough Transform）</div>
+        <div class="term-body">
+          将图像中的边缘点（x,y）映射到参数空间（θ,ρ），利用<em>投票机制</em>检测直线/圆等几何图形。<br>
+          直线：每个点（x,y）在参数空间对应一条曲线 ρ = x·cosθ + y·sinθ，多点共线则在参数空间形成峰值。可扩展到圆（3参数空间：a,b,r）。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">💧</span>分水岭算法（Watershed Segmentation）</div>
+        <div class="term-body">
+          将图像视为地形（灰度值=海拔），在每个极小值处"打孔注水"，水从各孔涨起，当来自不同盆地的水即将汇合时建坝，最终所有坝构成<em>分水岭线</em>（分割边界）。<br>
+          通常对梯度图（而非原图）做分水岭，直接使用易过分割，需结合标记（Marker）使用。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌱</span>区域生长（Region Growing）</div>
+        <div class="term-body">
+          基于区域的分割方法：从种子点出发，按相似性准则（颜色/灰度/纹理差异&lt;阈值T）将邻域像素逐步并入同一区域，直到所有像素被归类。阈值T越大区域越大（可能过度合并）。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔀</span>区域分裂（Region Splitting）</div>
+        <div class="term-body">
+          与区域生长相反：从整幅图像出发，若某区域不满足均匀性谓词P，则分裂为4个子区域（四叉树分解），继续判断各子区域，最终合并满足条件的相邻区域。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">图像分割为何困难？主要的挑战来自哪些方面？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">非均匀光照</span>：同一物体在不同位置亮度不一，单阈值失效</li>
+            <li><span class="key">环境不可控</span>：阴影、遮挡、视角变化</li>
+            <li><span class="key">模型不足</span>：对感兴趣目标的形状/颜色先验知识不充分</li>
+            <li><span class="key">噪声</span>：导致边缘虚假或中断</li>
+            <li><span class="key">语义缺口</span>：局部视角无法判断目标，需要全局语义知识（如杯子与背景融合的区域）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">请比较阈值法、边缘法、区域法三类分割方法。</div>
+        <div class="qa-a">
+          <table class="tbl">
+            <tr><th>方法</th><th>基本思路</th><th>优点</th><th>缺点</th></tr>
+            <tr><td>阈值法</td><td>按像素灰度值直接分类</td><td>简单快速</td><td>对光照敏感，忽略空间信息</td></tr>
+            <tr><td>边缘法</td><td>检测灰度突变，连接成轮廓</td><td>定位精确</td><td>噪声敏感，边缘可能断裂</td></tr>
+            <tr><td>区域法</td><td>聚合/分裂相似像素形成区域</td><td>利用空间连通性</td><td>计算量大，阈值依赖</td></tr>
+          </table>
+          实际应用中常结合使用：用Sobel检测边缘，再结合分水岭进行分割；或用超像素（SLIC）作为区域分割基础再进行分类。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">Hough变换如何检测图像中的直线？</div>
+        <div class="qa-a">
+          <ol>
+            <li>对图像做边缘检测，得到边缘点集（x,y）</li>
+            <li>对每个边缘点，在参数空间（θ∈[-90°,90°], ρ∈[-D,D]）上绘制曲线 ρ = x·cosθ + y·sinθ</li>
+            <li>多个点共线 → 其曲线在参数空间交于同一点 → 该点处产生<em>峰值</em></li>
+            <li>找参数空间中超过阈值的峰值点，每个峰值对应一条直线</li>
+          </ol>
+          优点：对部分遮挡/噪声鲁棒（基于投票，少数错误点不影响峰值）。可扩展到检测圆、椭圆等。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">分水岭算法为何会导致过分割？如何解决？</div>
+        <div class="qa-a">
+          <strong>原因</strong>：图像中每个局部极小值都会成为一个独立集水盆地，噪声造成的局部极小值过多，导致分割结果碎化（过分割）。<br>
+          <strong>解决方案</strong>：使用<em>标记控制的分水岭</em>（Marker-Controlled Watershed）：先确定对象内的标记点（如树冠顶点），将标记作为"孔"的起始点，约束盆地数量等于标记数量，从而避免过分割。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-essay">论述题</div>
+    <div class="essay-list">
+      <div class="essay">
+        <div class="essay-q">详细论述分水岭算法的原理、实现过程及在遥感图像分割中的应用（如单木树冠分割）。</div>
+        <div class="essay-outline">
+          <ol>
+            <li><strong>地形比拟</strong>：将梯度图视为地形，极小值=盆地，从各极小值注水，相遇处建坝</li>
+            <li><strong>实现</strong>：通常对梯度图（Sobel结果）而非原图应用，避免梯度内部极小值</li>
+            <li><strong>过分割问题</strong>：噪声造成大量局部极小值 → 引入标记点（树顶局部最大值）</li>
+            <li><strong>单木检测流程</strong>：冠层高度模型CHM → 局部最大值检测（树顶）→ 以树顶为标记做分水岭 → 各盆地即为单木树冠范围</li>
+            <li><strong>效果</strong>：相比无标记分水岭，极大减少过分割，树冠边界更准确</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH7  图像分类 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch7">
+  <div class="chapter-title"><span class="num">7</span>图像分类（L7a）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">🏷️</span>图像分类（Image Classification）</div>
+        <div class="term-body">对图像中每个像素按照地物类型打标签（如植被、水体、建筑、道路）的过程。核心是：在<em>特征空间</em>中找到将不同类别分离的决策边界。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🎓</span>监督分类（Supervised Classification）</div>
+        <div class="term-body">需要人工提供有标注的训练样本（特征值+类别标签），训练分类器后对未标注像素自动分类。方法：最大似然、逻辑回归、SVM、神经网络、随机森林。精度高，但需要人工采样。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🤖</span>非监督分类（Unsupervised Classification）</div>
+        <div class="term-body">计算机自动在数据中寻找统计规律，将像素聚为若干类，无需人工提供类别标签。用户仅需指定聚类数等参数。常用作监督分类的前期探索。代表：K-means、ISODATA。</div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔵</span>K-means聚类</div>
+        <div class="term-body">
+          <ol>
+            <li>随机初始化K个聚类中心</li>
+            <li>将每个像素分配给最近的中心</li>
+            <li>重新计算各簇均值作为新中心</li>
+            <li>重复2-3直到中心变化小于阈值</li>
+          </ol>
+          目标：最小化簇内方差（within-cluster sum of squares）。对初始中心敏感。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔵</span>ISODATA</div>
+        <div class="term-body">
+          K-means的改进版，增加了自动<em>合并</em>（两簇中心距离过近 或 某簇像素数过少）和<em>分裂</em>（某簇方差过大 或 像素数过多）操作，能动态调整聚类数。输入类数范围（如5–10类）而非固定值。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📊</span>最大似然分类（MLC / Maximum Likelihood）</div>
+        <div class="term-body">
+          贝叶斯分类器：对每个类别i建立高斯分布模型 Pr(x|y=i)（用均值向量和协方差矩阵参数化），通过贝叶斯公式计算后验概率 Pr(y=i|x)，将像素分配给后验概率最大的类别。<br>
+          <div class="formula">Pr(y|x) = Pr(x|y)·Pr(y) / Pr(x)</div>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📈</span>逻辑回归（Logistic Regression）</div>
+        <div class="term-body">
+          判别模型。直接建模后验概率 Pr(y=1|x)：<div class="formula">Pr(y=1|x) = sigmoid(b₀ + b₁x₁ + b₂x₂ + ...)</div>
+          通过最小化负对数似然（最大化似然）估计参数。可扩展为广义线性模型（GLM）和广义加法模型（GAM）。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🧠</span>神经网络（Neural Network）</div>
+        <div class="term-body">
+          多层感知机：输入层→隐藏层（非线性激活函数ReLU/Sigmoid）→输出层。通过反向传播（BP）算法最小化损失函数。优点：能拟合复杂非线性边界；缺点：过拟合风险大、需大量样本、超参数多（层数、神经元数、学习率）。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔲</span>支持向量机（SVM）</div>
+        <div class="term-body">
+          在特征空间中寻找能将类别分离且<em>间隔（Margin）最大</em>的超平面。通过核函数（线性/多项式/RBF高斯）处理非线性可分问题。关键参数：代价C（控制误分容忍度）和核函数宽度γ，通过<em>网格搜索+交叉验证</em>调优。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">⚠️</span>过拟合（Overfitting）</div>
+        <div class="term-body">
+          模型在训练集上表现极好但在测试集上泛化性差。原因：模型过于复杂，"记住"了训练噪声。解决方法：增大训练样本量、正则化（L1/L2惩罚复杂度）、交叉验证（提前停止）、Dropout。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔁</span>交叉验证（Cross-validation）</div>
+        <div class="term-body">
+          将数据集多次划分为训练集/验证集，评估模型泛化能力。主要方法：<em>Hold-out</em>（如80%训练/20%验证）；<em>K折</em>（数据分K份，轮流用1份验证，平均K次结果）；<em>留一法（LOO）</em>（每次留1样本验证）。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🏙️</span>面向对象分析（OBIA）</div>
+        <div class="term-body">
+          先将图像分割为对象（图斑），再提取对象的光谱、纹理、形状、拓扑关系等特征进行分类，克服了基于像素分类时"椒盐效应"明显的问题。适合高分辨率影像的城市/林业制图。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">K-means与ISODATA有何主要区别？</div>
+        <div class="qa-a">
+          <table class="tbl">
+            <tr><th></th><th>K-means</th><th>ISODATA</th></tr>
+            <tr><td>聚类数</td><td>固定（用户输入K）</td><td>动态变化（在范围内自动调整）</td></tr>
+            <tr><td>合并操作</td><td>无</td><td>有（簇太近/太小时合并）</td></tr>
+            <tr><td>分裂操作</td><td>无</td><td>有（簇方差太大/数量太多时分裂）</td></tr>
+            <tr><td>收敛</td><td>均值不变</td><td>均值不变 且 无合并/分裂</td></tr>
+          </table>
+          两者均对初始聚类中心敏感；聚类结果可能无物理意义，需人工给类别命名。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">贝叶斯分类（最大似然）的基本思路是什么？先验概率起什么作用？</div>
+        <div class="qa-a">
+          <strong>基本思路</strong>：<br>
+          Pr(y=i|x) ∝ Pr(x|y=i) × Pr(y=i)<br>
+          后验 ∝ 似然 × 先验。对每个类别计算后验概率，取最大值对应的类别作为分类结果。<br><br>
+          <strong>先验概率 Pr(y=i)</strong>：反映各类别的面积占比或出现频率。先验大的类别在决策边界处"占优"，可引入已知的类别比例信息提高精度，但也可能导致稀有类别被过度忽略（如训练样本不平衡时）。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">SVM相比最大似然分类有哪些优势？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">稀疏样本</span>：在小样本下SVM仍能找到最优分割超平面</li>
+            <li><span class="key">高维数据</span>：SVM在高维（多波段/特征）下不会退化（最大似然的协方差矩阵估计不稳定）</li>
+            <li><span class="key">非线性</span>：通过核函数（RBF）处理复杂非线性分布</li>
+            <li><span class="key">无需分布假设</span>：不假设数据服从高斯分布</li>
+          </ul>
+          局限：参数（C, γ）调优需要网格搜索，计算量大。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">训练样本的选取有哪些基本要求？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">随机性</span>：避免系统性偏差（如只在道路边采样）</li>
+            <li><span class="key">完整性</span>：训练集必须覆盖图像中所有已有的地类</li>
+            <li><span class="key">代表性</span>：每个类别的训练样本应在特征空间中代表该类的变异范围（含纯净像素和混合像素）</li>
+            <li><span class="key">训练/测试独立</span>：测试集不能与训练集重叠，否则精度评估偏乐观</li>
+            <li><span class="key">数量</span>：经验上每类100–1000个样本</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-essay">论述题</div>
+    <div class="essay-list">
+      <div class="essay">
+        <div class="essay-q">论述遥感图像分类的基本流程，并比较监督分类与非监督分类的优缺点及适用场景。</div>
+        <div class="essay-outline">
+          <ol>
+            <li><strong>预处理</strong>：几何校正、大气校正、图像增强</li>
+            <li><strong>确定目标类别</strong>：地物类型（土地覆盖 or 土地利用）、分类系统</li>
+            <li><strong>特征选择</strong>：原始波段、纹理、植被指数、PCA特征</li>
+            <li><strong>采样策略</strong>：随机采样 vs 分层（按类别比例）采样，训练集/测试集划分</li>
+            <li><strong>模型选择与训练</strong>：监督（MLC/SVM/NN）vs 非监督（K-means/ISODATA）</li>
+            <li><strong>精度评估</strong>：混淆矩阵、Kappa系数</li>
+            <li><strong>监督 vs 非监督比较</strong>：监督精度高但需人工采样；非监督自动但类别语义需后处理赋予</li>
+          </ol>
+        </div>
+      </div>
+      <div class="essay">
+        <div class="essay-q">什么是过拟合问题？如何在遥感图像分类中有效防止过拟合？</div>
+        <div class="essay-outline">
+          <ol>
+            <li><strong>定义</strong>：训练误差→0但测试误差↑，模型记忆噪声而非学习规律</li>
+            <li><strong>原因</strong>：模型过复杂（参数太多）；训练样本太少</li>
+            <li><strong>防止方法</strong>：
+              <ul>
+                <li>增加训练样本量（更多实地调查或数据增强）</li>
+                <li>正则化（L1/L2惩罚项抑制大权重）</li>
+                <li>交叉验证（K折）评估并选择泛化最好的模型</li>
+                <li>神经网络：Early stop（验证误差不降即停）、Dropout</li>
+                <li>特征选择：去除无关特征，降低维度</li>
+                <li>AIC准则：在拟合优度和参数数量间权衡</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH8  精度评估 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch8">
+  <div class="chapter-title"><span class="num">8</span>精度评估（L7b）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">📋</span>混淆矩阵（Confusion Matrix）</div>
+        <div class="term-body">
+          n类分类中，行表示分类结果（y'），列表示参考（真值 y），矩阵元素(i,j)为实际为j类但被分为i类的像素数。对角线为正确分类，非对角线为错误分类。是精度评估的基础。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">✅</span>总体精度（Overall Accuracy, OA）</div>
+        <div class="term-body">
+          <div class="formula">OA = (TP + TN) / 总像素数 = 对角线之和 / 总和</div>
+          最直观的精度度量。缺点：对类别不平衡敏感（稀有类别大量预测为多数类时OA仍可很高）。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">👤</span>用户精度（User's Accuracy）</div>
+        <div class="term-body">
+          <div class="formula">用户精度 = TP / (TP + FP) = Pr(y=1 | y'=1)</div>
+          分类为某类中，真正属于该类的比例。反映<em>委托误差（Commission Error）</em>——错误地包含了不属于该类的像素。从用户角度：该类别可信度。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🗺️</span>制图精度（Producer's Accuracy）</div>
+        <div class="term-body">
+          <div class="formula">制图精度 = TP / (TP + FN) = Pr(y'=1 | y=1)</div>
+          实际为某类中，被正确分类的比例。反映<em>漏分误差（Omission Error）</em>——真正的该类像素有多少被漏掉。从制图者角度：类别的召回率。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">κ</span>Kappa系数（Kappa Coefficient）</div>
+        <div class="term-body">
+          比总体精度更鲁棒的精度度量，排除了随机一致性（偶然正确）的影响。<br>
+          <div class="formula">κ = (Pr(a) − Pr(e)) / (1 − Pr(e))</div>
+          Pr(a)=观测一致性，Pr(e)=随机一致性概率。<br>
+          κ≥0.75：高；0.4≤κ&lt;0.75：中；κ&lt;0.4：低；κ≤0：不如随机猜测。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📈</span>ROC曲线（Receiver Operating Characteristic）</div>
+        <div class="term-body">
+          以假正率FPR（x轴）vs 真正率TPR（y轴）绘制曲线，通过调整分类阈值生成。<em>AUC</em>（曲线下面积）：0.5=随机模型，1.0=完美模型。适合<em>平衡数据集</em>，与类别分布无关。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📈</span>PR曲线（Precision-Recall Curve）</div>
+        <div class="term-body">
+          以召回率Recall（x轴）vs 精确率Precision（y轴）绘制曲线。<em>AUC-PR</em>：随机模型AUC=类别流行率Pr(y=1)。适合<em>不平衡数据集</em>（正负样本比例悬殊时），比ROC更能反映少数类分类性能。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔬</span>McNemar检验</div>
+        <div class="term-body">
+          比较两个分类方法精度是否存在显著差异的统计检验。若|Z|>1.96则在95%置信水平上两方法精度有显著差异。基于f12（A对B错）和f21（A错B对）的频率。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">总体精度有什么局限性？Kappa系数如何弥补？</div>
+        <div class="qa-a">
+          <strong>总体精度的局限</strong>：当类别不平衡时，即使分类器将所有样本预测为多数类，总体精度也可能很高（如正类10%，全预测为负类→OA=90%），但这没有任何意义。<br>
+          <strong>Kappa系数</strong>：减去了随机猜测能达到的一致性概率 Pr(e)，若分类器表现不比随机猜测好则κ≈0（甚至负数），消除了类别分布不平衡的影响。示例：全预测为负类时κ=0，清楚表明分类无效。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">ROC曲线与PR曲线各适用于什么情况？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">ROC曲线</span>：正负样本<em>平衡</em>时使用。AUC不受样本比例影响，适合横向比较不同方法。</li>
+            <li><span class="key">PR曲线</span>：正负样本<em>高度不平衡</em>时使用（如单类分类：正样本极少）。PR-AUC能更灵敏地反映对稀有类的识别能力；ROC在不平衡数据上会过分乐观。</li>
+          </ul>
+          例：在物种分布建模（出现点极少）中，PR曲线比ROC更有意义。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-calc">计算题（重点！）</div>
+    <div class="calc-box">
+      <div class="calc-title">Kappa系数完整计算</div>
+      <div class="calc-step">已知混淆矩阵（二分类，共100个测试样本）：
+
+              参考 y=1   参考 y=0   行合计   Pr(y')
+  分类 y'=1     8         15         23      0.23
+  分类 y'=0     2         75         77      0.77
+  列合计        10        90        100
+  Pr(y)         0.1       0.9
+
+第1步：计算观测一致性（实际精度）
+  Pr(a) = (8 + 75) / 100 = 0.83
+
+第2步：计算随机一致性
+  Pr(y=1)×Pr(y'=1) = 0.1 × 0.23 = 0.023
+  Pr(y=0)×Pr(y'=0) = 0.9 × 0.77 = 0.693
+  Pr(e) = 0.023 + 0.693 = 0.716
+
+第3步：计算Kappa
+  κ = (Pr(a) − Pr(e)) / (1 − Pr(e))
+    = (0.83 − 0.716) / (1 − 0.716)
+    = 0.114 / 0.284
+    ≈ 0.40  （中等精度，0.4≤κ＜0.75）</div>
+    </div>
+
+    <div class="calc-box" style="margin-top:12px">
+      <div class="calc-title">用户精度与制图精度计算</div>
+      <div class="calc-step">已知混淆矩阵（3类，共9个样本）：
+         参考1  参考2  参考3  用户精度
+分类为1    3      0      0    3/(3+0+0)=100%
+分类为2    1      1      1    1/(1+1+1)=33.3%
+分类为3    0      1      2    2/(0+1+2)=66.7%
+列合计     4      2      3
+制图精度  3/4=   1/2=   2/3=
+          75%    50%    66.7%
+
+总体精度 OA = (3+1+2)/9 = 6/9 = 66.7%</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-essay">论述题</div>
+    <div class="essay-list">
+      <div class="essay">
+        <div class="essay-q">论述遥感分类精度评估的主要指标体系，分析各指标的优缺点及适用场景。</div>
+        <div class="essay-outline">
+          <ol>
+            <li><strong>混淆矩阵</strong>：基础工具，展示所有类别的错分/漏分情况</li>
+            <li><strong>总体精度</strong>：直观，但对不平衡类别不敏感</li>
+            <li><strong>用户精度（Precision）</strong>：从用户角度衡量可信度，与委托误差对应</li>
+            <li><strong>制图精度（Recall）</strong>：从制图者角度衡量完整性，与漏分误差对应</li>
+            <li><strong>Kappa系数</strong>：排除随机一致性，更严格；κ=0表示无效分类</li>
+            <li><strong>ROC/PR曲线</strong>：阈值无关度量；PR适合不平衡数据</li>
+            <li><strong>McNemar检验</strong>：统计显著性比较多个方法</li>
+            <li><strong>交叉验证</strong>：多次随机采样评估稳定性，报告均值±标准差</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CH9  单类分类 -->
+<!-- ============================================================ -->
+<div class="chapter" id="ch9">
+  <div class="chapter-title"><span class="num">9</span>单类分类 OCC（L7c）</div>
+
+  <div class="section">
+    <div class="section-label label-term">名词解释</div>
+    <div class="term-grid">
+      <div class="term">
+        <div class="term-head"><span class="emoji">🎯</span>单类分类（One-Class Classification, OCC）</div>
+        <div class="term-body">
+          用户只对<em>一种</em>目标类别感兴趣，只提供目标类正样本（yi=1）进行训练，无需完整的负样本标注。目标：构建模型 Pr(y=1|x)，区分目标（正例）和异常（负例/背景）。<br>
+          适用场景：不透水面提取、道路提取、物种分布建模、异常检测。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔔</span>高斯数据描述（Gaussian DD）</div>
+        <div class="term-body">
+          假设正样本服从多变量高斯分布，用训练正样本估计均值和协方差矩阵，以马氏距离为阈值判断新样本是否属于目标类。简单高效，但受高斯分布假设限制。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🔲</span>单类SVM（OCSVM, One-Class SVM）</div>
+        <div class="term-body">
+          在特征空间中找一个超球（或超平面）将目标类包围，尽量将ν比例的样本排除在球外（ν为拒绝分数，如0.05=5%）。使用RBF核映射到高维空间处理非线性分布。参数：ν（拒绝分数）和核宽γ。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌡️</span>最大熵模型（MAXENT）</div>
+        <div class="term-body">
+          基于<em>最大熵原理</em>（Jaynes 1957）：在满足已知约束条件下，选择熵最大的概率分布（最均匀的分布，不做不必要的假设）。在物种分布建模中广泛应用，利用出现点数据预测潜在分布范围。输出连续概率图，需设定阈值进行二值化。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">📐</span>熵（Entropy）</div>
+        <div class="term-body">
+          信息论中衡量不确定性的指标：<div class="formula">H = −Σ p(x) · log₂p(x)</div>
+          均匀分布时熵最大（最不确定）；确定分布时熵为0。MAXENT寻找满足约束的最大熵分布。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌍</span>存在-背景学习（PBL, Presence-Background Learning）</div>
+        <div class="term-body">
+          用<em>已标记正样本</em>（s=1, y=1）和<em>无标记背景样本</em>（s=0, y=?）训练分类器。背景样本来自随机抽样（可能含正例，但未标记）。通过校正系数c（由典型正例估计）将训练模型 Pr(s=1|x) 转换为真实目标概率 Pr(y=1|x)。
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-head"><span class="emoji">🌍</span>存在-缺席学习 vs 存在-背景学习</div>
+        <div class="term-body">
+          <em>存在-缺席</em>：需要真正的缺席（Absence）负样本（确认无目标的点），如有监督二分类。<br>
+          <em>存在-背景</em>：只有背景（Background）样本，不知道是否含目标，适合目标稀少或缺席难以确认的场景（如物种分布）。背景样本是按比例随机采集的，含有少量真正正例（未标记）。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-qa">简答题</div>
+    <div class="qa-list">
+      <div class="qa">
+        <div class="qa-q">为什么遥感中需要单类分类？有监督二分类有何局限？</div>
+        <div class="qa-a">
+          <ul>
+            <li><span class="key">负样本难以收集</span>：如稀有物种分布，已知出现点少且"无出现"不代表"不存在"</li>
+            <li><span class="key">负样本不完整</span>：对某地类感兴趣时，其余所有地类都是"负样本"，难以穷举</li>
+            <li><span class="key">目标明确</span>：用户只关心某一类（如道路、建筑），不在乎其他类型的具体区分</li>
+          </ul>
+          有监督分类要求正负样本都完整标注（随机性、完整性、代表性），在上述场景中难以满足，强行使用会导致严重偏差。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">MAXENT的基本原理是什么？</div>
+        <div class="qa-a">
+          <strong>最大熵原理</strong>：在满足所有已知约束（由出现点数据推导的环境变量约束）的前提下，选择熵最大的概率分布——即在已知信息内尽量不做额外假设，是最"客观"的分布。<br>
+          <strong>实现</strong>：用出现点的环境特征均值作为约束，用背景点构建特征空间，通过优化找到约束满足且熵最大的分布。<br>
+          <strong>输出</strong>：每个位置属于目标类的相对概率（0–1），需选阈值转换为二值分布图。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">单类分类中仅用真正率（Recall）来选择最优模型是否合适？为什么？</div>
+        <div class="qa-a">
+          <strong>不合适</strong>。原因：只最大化真正率时，最简单的策略是<em>将所有像素都预测为正例</em>，这样TPR=1（没有漏分），但FPR也=1（大量错误包含），模型完全无用。<br>
+          <strong>解决</strong>：使用同时考虑Precision和Recall的指标：F1值（F-measure）或PR曲线AUC。在单类分类中，F1 = 2×P×R/(P+R)，既奖励召回，也惩罚过多委托误差。
+        </div>
+      </div>
+      <div class="qa">
+        <div class="qa-q">存在-背景学习（PBL）如何将训练模型转换为真实概率？</div>
+        <div class="qa-a">
+          训练的模型实际上估计的是 Pr(s=1|x)（被观测到的概率），而非真正目标的概率 Pr(y=1|x)。<br>
+          通过引入校正系数 c（由典型正例prototypical presence估计得到）：<br>
+          <div class="formula">Pr(y=1|x) = Pr(s=1|x) / c</div>
+          c = Pr(s=1|x, y=1) 在典型正例集合O上的平均值，反映了已标注样本占所有正例的比例。此方法由Li等（2011）提出，使得从正例-背景数据中能恢复真实的出现概率。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-calc">计算题</div>
+    <div class="calc-box">
+      <div class="calc-title">熵（Entropy）计算</div>
+      <div class="calc-step">题：已知一个离散变量 r，Pr(r=1)=0.6，Pr(r=0)=0.4，求熵 H。
+
+H = −[ Pr(1)·log₂Pr(1) + Pr(0)·log₂Pr(0) ]
+  = −[ 0.6·log₂(0.6) + 0.4·log₂(0.4) ]
+  = −[ 0.6·(−0.737) + 0.4·(−1.322) ]
+  = −[ −0.442 − 0.529 ]
+  = 0.971 bits
+
+对比均匀分布（Pr=0.5, 0.5）：H = −2×(0.5×log₂0.5) = 1 bit（最大熵）
+→ 0.971 < 1，说明此分布比均匀分布略有偏向，不确定性略低。
+MAXENT希望找到H最大的分布（在满足约束条件下）。</div>
+    </div>
+
+    <div class="calc-box" style="margin-top:12px">
+      <div class="calc-title">F-measure（F1分数）计算</div>
+      <div class="calc-step">已知混淆矩阵（单类分类）：
+              参考 y=1   参考 y=0
+  分类 y'=1     8         10
+  分类 y'=0     2         80
+
+Precision = TP/(TP+FP) = 8/(8+10) = 0.444
+Recall    = TP/(TP+FN) = 8/(8+2)  = 0.800
+
+F1 = 2 × P × R / (P + R)
+   = 2 × 0.444 × 0.800 / (0.444 + 0.800)
+   = 0.711 / 1.244
+   ≈ 0.571
+
+总体精度OA = (8+80)/100 = 88%（看似不错）
+Kappa ≈ 0.51（中等）
+F1 = 0.571（中等，反映正类识别性能）</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label label-essay">论述题</div>
+    <div class="essay-list">
+      <div class="essay">
+        <div class="essay-q">比较GDD、OCSVM、MAXENT、PBL四种单类分类方法的原理、优缺点及适用场景。</div>
+        <div class="essay-outline">
+          <ol>
+            <li><strong>GDD（高斯数据描述）</strong>：假设正样本服从高斯分布，简单快速；适合分布接近高斯的目标；对非高斯分布效果差</li>
+            <li><strong>OCSVM</strong>：在特征空间用超球包围正例，不假设分布；适合复杂非线性分布；参数（ν,γ）需调优，计算量较大</li>
+            <li><strong>MAXENT</strong>：最大熵原理，无需缺席数据，物种分布建模标准工具；输出连续概率，需阈值；对背景采样敏感</li>
+            <li><strong>PBL（存在-背景学习）</strong>：利用未标记背景样本，结合逻辑回归等判别模型，可恢复真实概率；理论严格；需要校正参数c的估计</li>
+            <li><strong>精度对比示例</strong>：某研究中 PBL(κ=0.76) > MAXENT(κ=0.73) > OCSVM(κ=0.53) > GDD(κ=0.52)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SUMMARY TABLE -->
+<!-- ============================================================ -->
+<hr class="sep">
+<div class="chapter">
+  <div class="chapter-title"><span class="num">📌</span>快速速查：核心公式汇总</div>
+  <table class="tbl">
+    <tr><th>知识点</th><th>公式 / 关键值</th></tr>
+    <tr><td>NDVI</td><td>(NIR−Red)/(NIR+Red)，范围[−1,1]</td></tr>
+    <tr><td>SAVI</td><td>(NIR−Red)/(NIR+Red+L)×(1+L)，L通常=0.5</td></tr>
+    <tr><td>PCA贡献率</td><td>λᵢ / Σλ × 100%</td></tr>
+    <tr><td>图像大小</td><td>行×列×波段数×字节数/像素</td></tr>
+    <tr><td>对比度拉伸</td><td>输出=(输入−min)/(max−min)×255</td></tr>
+    <tr><td>形态学梯度</td><td>膨胀结果 − 腐蚀结果</td></tr>
+    <tr><td>总体精度 OA</td><td>(TP+TN)/(TP+TN+FP+FN)</td></tr>
+    <tr><td>用户精度</td><td>TP/(TP+FP)</td></tr>
+    <tr><td>制图精度</td><td>TP/(TP+FN)</td></tr>
+    <tr><td>Kappa κ</td><td>(Pr(a)−Pr(e))/(1−Pr(e))</td></tr>
+    <tr><td>F1</td><td>2×P×R/(P+R)</td></tr>
+    <tr><td>熵 H</td><td>−Σ p(x)·log₂p(x)</td></tr>
+    <tr><td>贝叶斯公式</td><td>Pr(y|x) = Pr(x|y)·Pr(y)/Pr(x)</td></tr>
+    <tr><td>Kappa判断</td><td>≥0.75高；0.4–0.75中；≤0.4低；≤0无效</td></tr>
+    <tr><td>McNemar显著性</td><td>|Z|>1.96 → 95%置信水平有显著差异</td></tr>
+  </table>
+
+  <div class="highlight" style="margin-top:20px">
+    <strong>考试重点提示：</strong><br>
+    • Kappa系数的<strong>完整推导计算</strong>（含随机一致性）必须掌握<br>
+    • 开运算vs闭运算的区别（效果、顺序、适用噪声类型）必考简答<br>
+    • PCA步骤和贡献率计算必考<br>
+    • 区分用户精度（Precision）和制图精度（Recall）的含义<br>
+    • 单类分类为何不能仅用真正率评估（F1/PR更合适）<br>
+    • 监督 vs 非监督分类的本质区别
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// Smooth scroll for nav links
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+});
+</script>
+</body>
+</html>
